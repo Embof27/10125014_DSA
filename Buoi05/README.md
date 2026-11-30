@@ -7,38 +7,28 @@ Output:mảng đó khi sắp xếp từ nhỏ đến lớn.
 
 # Xác định giải thuật
 ```
-Yêu cầu chạy nhanh O(n log n) và dùng ít bộ nhớ nhất. Dùng Heap Sort
-
-Ý tưởng:
-
-Xem mảng như một cây: phần tử ở vị trí i có hai con ở vị trí 2*i+1 và 2*i+2.
-Sắp mảng sao cho cha luôn lớn hơn con.Lúc này số lớn nhất nằm ở vị trí 0.
-Đổi số lớn nhất (vị trí 0) với phần tử cuối, rồi bỏ phần tử cuối ra .
-Cho số mới ở vị trí 0 xuống để heap đúng lại.
-Lặp lại cho đến khi xong.
+- Tìm số nhỏ nhất trong cả mảng, đổi chỗ với phần tử ở vị trí 0.
+- Tìm số nhỏ nhất trong phần còn lại (từ vị trí 1), đổi chỗ với phần tử ở vị trí 1.
+- Cứ thế lặp lại cho đến khi hết mảng.
 ```
 
 # Viết mã giả
 ```
-Heapify(A, size, i):               // cho A[i] heap đúng chỗ
-    lặp:
-        big = i
-        nếu con trái  tồn tại và lớn hơn A[big] thì big = con trái
-        nếu con phải tồn tại và lớn hơn A[big] thì big = con phải
-        nếu big == i thì dừng
-        đổi chỗ A[i] và A[big]
-        i = big
-
-HeapSort(A):
-    cho i từ n/2 - 1 về 0:         // tạo heap lớn
-        Heapify(A, n, i)
-    cho end từ n - 1 về 1:         // đưa số lớn nhất về cuối
-        đổi chỗ A[0] và A[end]
-        Heapify(A, end, 0)
+SelectionSort(A):
+    cho i từ 0 đến n - 2:
+        min = i                        // min là VỊ TRÍ của số nhỏ nhất
+        cho j từ i + 1 đến n - 1:
+            nếu A[j] < A[min] thì min = j
+        nếu min khác i thì
+            đổi chỗ A[i] và A[min]
 ```
 # Viết demo cho 1 array ít nhất 5 phần tử.
 ```
-
+Ban đầu: [3, -2, 5, 0, -5]
+i = 0	Số nhỏ nhất của cả mảng là -5, đổi chỗ với 3	[-5 | -2, 5, 0, 3]
+i = 1	Số nhỏ nhất từ vị trí 1 là -2, đã đúng chỗ nên không đổi	[-5, -2 | 5, 0, 3]
+i = 2	Số nhỏ nhất từ vị trí 2 là 0, đổi chỗ với 5	[-5, -2, 0 | 5, 3]
+i = 3	Số nhỏ nhất từ vị trí 3 là 3, đổi chỗ với 5	[-5, -2, 0, 3 | 5]
 ```
 # Viết mã chạy được chương trình
 ```
